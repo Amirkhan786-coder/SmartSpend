@@ -65,7 +65,7 @@ export function BudgetProvider({ children }) {
         category: newBudget.category?.trim(),
         amount: Number(newBudget.amount),
         month: newBudget.month,
-        icon: newBudget.icon || "💰",
+        icon: "",
       };
 
       if (!budgetData.category) {
@@ -122,7 +122,7 @@ export function BudgetProvider({ children }) {
         category: updatedBudget.category?.trim(),
         amount: Number(updatedBudget.amount),
         month: updatedBudget.month,
-        icon: updatedBudget.icon || "💰",
+        icon: "",
       };
 
       if (!budgetData.category) {

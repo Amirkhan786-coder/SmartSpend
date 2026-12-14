@@ -20,13 +20,13 @@ function Budgets() {
   // =====================================================
 
   const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("smartSpendTheme") !== "light"
+    () => localStorage.getItem("smartSpendTheme") === "dark"
   );
 
   useEffect(() => {
     const syncTheme = () => {
       setDarkMode(
-        localStorage.getItem("smartSpendTheme") !== "light"
+        localStorage.getItem("smartSpendTheme") === "dark"
       );
     };
 
@@ -57,7 +57,7 @@ function Budgets() {
     category: "",
     amount: "",
     month: new Date().toISOString().slice(0, 7),
-    icon: "💰",
+    icon: "",
   });
 
   // =====================================================
@@ -141,7 +141,7 @@ function Budgets() {
       category: "",
       amount: "",
       month: new Date().toISOString().slice(0, 7),
-      icon: "💰",
+      icon: "",
     });
   };
 
@@ -166,7 +166,7 @@ function Budgets() {
       category: budget.category || "",
       amount: budget.amount || "",
       month: budget.month || "",
-      icon: budget.icon || "💰",
+      icon: "",
     });
 
     setShowModal(true);
@@ -468,7 +468,7 @@ function Budgets() {
               className={`rounded-2xl border p-12 text-center ${cardBg}`}
             >
               <div className="text-6xl mb-5">
-                💰
+                
               </div>
 
               <h2
@@ -529,16 +529,6 @@ function Budgets() {
                     <div className="flex items-start justify-between gap-4">
 
                       <div className="flex items-center gap-3">
-
-                        <div
-                          className={`w-12 h-12 rounded-xl border flex items-center justify-center text-2xl ${
-                            darkMode
-                              ? "bg-slate-950 border-slate-800"
-                              : "bg-slate-50 border-slate-200"
-                          }`}
-                        >
-                          {budget.icon || "💰"}
-                        </div>
 
                         <div>
                           <h3
@@ -628,7 +618,7 @@ function Budgets() {
                       {isOverspent ? (
 
                         <p className="text-sm text-red-500 font-medium">
-                          ⚠️ Over budget by{" "}
+                           Over budget by{" "}
                           {formatCurrency(
                             Math.abs(budget.remaining)
                           )}
@@ -637,13 +627,13 @@ function Budgets() {
                       ) : isWarning ? (
 
                         <p className="text-sm text-yellow-500 font-medium">
-                          ⚠️ You are close to your budget limit.
+                           You are close to your budget limit.
                         </p>
 
                       ) : (
 
                         <p className="text-sm text-emerald-500 font-medium">
-                          ✓ Remaining{" "}
+                           Remaining{" "}
                           {formatCurrency(budget.remaining)}
                         </p>
 
@@ -666,7 +656,7 @@ function Budgets() {
                             : "border-slate-300 text-slate-600 hover:bg-slate-100"
                         }`}
                       >
-                        ✏️ Edit
+                         Edit
                       </button>
 
                       <button
@@ -676,7 +666,7 @@ function Budgets() {
                         }
                         className="flex-1 py-2.5 rounded-xl border border-red-500/20 text-red-500 hover:bg-red-500/10 transition"
                       >
-                        🗑️ Delete
+                         Delete
                       </button>
 
                     </div>
@@ -802,59 +792,6 @@ function Budgets() {
                 />
 
               </div>
-
-              {/* ICON */}
-
-              <div className="mb-6">
-
-                <label
-                  className={`block text-sm mb-2 ${secondaryText}`}
-                >
-                  Icon
-                </label>
-
-                <select
-                  name="icon"
-                  value={formData.icon}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 rounded-xl border outline-none transition ${inputBg} ${inputBorder} ${cardText}`}
-                >
-                  <option value="💰">
-                    💰 General
-                  </option>
-
-                  <option value="🍔">
-                    🍔 Food
-                  </option>
-
-                  <option value="🚌">
-                    🚌 Transport
-                  </option>
-
-                  <option value="🛍️">
-                    🛍️ Shopping
-                  </option>
-
-                  <option value="🏠">
-                    🏠 Housing
-                  </option>
-
-                  <option value="🎓">
-                    🎓 Education
-                  </option>
-
-                  <option value="💊">
-                    💊 Health
-                  </option>
-
-                  <option value="🎮">
-                    🎮 Entertainment
-                  </option>
-
-                </select>
-
-              </div>
-
               {/* BUTTONS */}
 
               <div className="flex gap-3">

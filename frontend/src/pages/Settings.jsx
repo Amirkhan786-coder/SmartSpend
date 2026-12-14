@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
+
 
 import {
   getSettings,
@@ -7,8 +8,7 @@ import {
 } from "../api";
 
 function Settings() {
-  const navigate = useNavigate();
-
+  const { darkMode, setDarkMode } = useTheme();
   const userId =
     localStorage.getItem("userId") ||
     localStorage.getItem("user_id");
@@ -17,7 +17,7 @@ function Settings() {
     name: "",
     email: "",
     notifications: true,
-    darkMode: true,
+    darkMode: false,
   });
 
   const [loading, setLoading] = useState(true);
@@ -52,10 +52,11 @@ function Settings() {
             notifications:
               data.settings.notifications ?? true,
             darkMode:
-              data.settings.darkMode ?? true,
+              data.settings.darkMode ?? false,
           };
 
           setSettings(loadedSettings);
+          setDarkMode(loadedSettings.darkMode);
 
           updateLocalUser(
             loadedSettings.name,
@@ -81,13 +82,17 @@ function Settings() {
       checked,
     } = e.target;
 
+    const nextValue = type === "checkbox" ? checked : value;
+
     setSettings((current) => ({
       ...current,
-      [name]:
-        type === "checkbox"
-          ? checked
-          : value,
+      [name]: nextValue,
     }));
+
+    // Apply the appearance immediately when the Dark Mode switch changes.
+    if (name === "darkMode") {
+      setDarkMode(checked);
+    }
   };
 
   const updateLocalUser = (
@@ -214,6 +219,7 @@ function Settings() {
             ...settings,
             name: cleanName,
             email: cleanEmail,
+            darkMode,
           }
         );
 
@@ -235,10 +241,11 @@ function Settings() {
             true,
           darkMode:
             savedSettings.darkMode ??
-            true,
+            darkMode,
         };
 
         setSettings(finalSettings);
+        setDarkMode(finalSettings.darkMode);
 
         updateLocalUser(
           finalSettings.name,
@@ -275,20 +282,6 @@ function Settings() {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("userId");
-    localStorage.removeItem("user_id");
-    localStorage.removeItem("smartSpendUser");
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userEmail");
-
-    navigate("/login", {
-      replace: true,
-    });
-  };
-
   const openGitHub = () => {
     window.open(
       developer.github,
@@ -319,114 +312,12 @@ function Settings() {
     <div className="min-h-screen bg-slate-950 text-white">
 
       {/* HEADER */}
-      <header className="h-16 border-b border-slate-800">
-
-        <div className="h-full px-6 flex items-center justify-between">
-
-          <Link
-            to="/dashboard"
-            className="text-xl font-bold"
-          >
-            Smart
-            <span className="text-emerald-400">
-              Spend
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-4">
-
-            {/* NOTIFICATION - KEPT */}
-            <button
-              type="button"
-              className="w-9 h-9 rounded-lg hover:bg-slate-900 transition text-lg"
-              title="Notifications"
-            >
-              🔔
-            </button>
-
-          </div>
-
-        </div>
-
-      </header>
+      
 
       <div className="flex">
 
         {/* SIDEBAR */}
-        <aside className="hidden md:block w-64 min-h-[calc(100vh-4rem)] border-r border-slate-800">
-
-          <div className="p-4">
-
-            <p className="px-3 mb-3 text-xs uppercase tracking-wider text-slate-500 font-semibold">
-              Main Menu
-            </p>
-
-            <Link
-              to="/dashboard"
-              className="flex items-center px-3 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Dashboard
-            </Link>
-
-            <Link
-              to="/expenses"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Expenses
-            </Link>
-
-            <Link
-              to="/budgets"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Budgets
-            </Link>
-
-            <Link
-              to="/analytics"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Analytics
-            </Link>
-
-            <Link
-              to="/ai-insights"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              AI Insights
-            </Link>
-
-            <div className="border-t border-slate-800 my-6" />
-
-            <p className="px-3 mb-3 text-xs uppercase tracking-wider text-slate-500 font-semibold">
-              Account
-            </p>
-
-            <Link
-              to="/settings"
-              className="flex items-center px-3 py-3 rounded-xl bg-emerald-500/10 text-emerald-400"
-            >
-              Settings
-            </Link>
-
-            <Link
-              to="/developer"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Developer
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full flex items-center px-3 py-3 mt-1 rounded-xl text-red-400 hover:bg-red-500/10 transition text-left cursor-pointer"
-            >
-              Logout
-            </button>
-
-          </div>
-
-        </aside>
+        
 
         {/* MAIN */}
         <main className="flex-1 p-6 md:p-8">
@@ -462,11 +353,11 @@ function Settings() {
           {/* SETTINGS FORM */}
           <form
             onSubmit={handleSave}
-            className="max-w-3xl space-y-6"
+            className="w-full max-w-3xl space-y-6"
           >
 
             {/* PROFILE */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
 
               <div className="mb-6">
 
@@ -521,7 +412,7 @@ function Settings() {
             </div>
 
             {/* PREFERENCES */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
 
               <div className="mb-6">
 
@@ -536,7 +427,7 @@ function Settings() {
               </div>
 
               {/* NOTIFICATIONS */}
-              <div className="flex items-center justify-between py-4 border-b border-slate-800">
+              <div className="flex items-center justify-between gap-4 py-5 border-b border-slate-800">
 
                 <div>
 
@@ -555,19 +446,20 @@ function Settings() {
                   <input
                     type="checkbox"
                     name="notifications"
+                    aria-label="Enable notifications"
                     checked={settings.notifications}
                     onChange={handleChange}
                     className="sr-only peer"
                   />
 
-                  <div className="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full" />
+                  <div className="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-colors duration-200 peer-checked:bg-emerald-500 peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/25 after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform after:duration-200 peer-checked:after:translate-x-5" />
 
                 </label>
 
               </div>
 
               {/* DARK MODE */}
-              <div className="flex items-center justify-between py-4">
+              <div className="flex items-center justify-between gap-4 py-5">
 
                 <div>
 
@@ -586,12 +478,13 @@ function Settings() {
                   <input
                     type="checkbox"
                     name="darkMode"
-                    checked={settings.darkMode}
+                    aria-label="Enable dark mode"
+                    checked={darkMode}
                     onChange={handleChange}
                     className="sr-only peer"
                   />
 
-                  <div className="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full" />
+                  <div className="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-colors duration-200 peer-checked:bg-emerald-500 peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/25 after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform after:duration-200 peer-checked:after:translate-x-5" />
 
                 </label>
 
@@ -617,9 +510,9 @@ function Settings() {
           </form>
 
           {/* DEVELOPER INFORMATION */}
-          <section className="max-w-3xl mt-8">
+          <section className="mt-8 w-full max-w-3xl">
 
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
 
               <div className="mb-6">
 
@@ -706,7 +599,7 @@ function Settings() {
                     "Income Management",
                     "Budget Management",
                     "Analytics",
-                    "AI Insights",
+                    "Spending Insights",
                     "Multi-Account Data",
                   ].map((feature) => (
                     <span

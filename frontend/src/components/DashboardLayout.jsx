@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { logout, getCurrentUser } from "../utils/auth";
+import { useTheme } from "../context/ThemeContext";
 
 function DashboardLayout({ children }) {
   const location = useLocation();
@@ -8,32 +9,12 @@ function DashboardLayout({ children }) {
 
   const currentUser = getCurrentUser();
 
-  const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem("smartSpendTheme") !== "light";
-  });
+  const { darkMode, toggleTheme } = useTheme();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [userName, setUserName] = useState(
     currentUser?.name || "User"
   );
-
-  // =========================
-  // THEME
-  // =========================
-
-  useEffect(() => {
-    const root = document.documentElement;
-
-    root.classList.toggle("dark", darkMode);
-    root.classList.toggle("light", !darkMode);
-
-    localStorage.setItem(
-      "smartSpendTheme",
-      darkMode ? "dark" : "light"
-    );
-
-    document.body.classList.toggle("dark-mode", darkMode);
-    document.body.classList.toggle("light-mode", !darkMode);
-  }, [darkMode]);
 
   // =========================
   // USER NAME
@@ -78,7 +59,7 @@ function DashboardLayout({ children }) {
     },
     {
       path: "/ai-insights",
-      label: "AI Insights",
+      label: "Spending Insights",
     },
   ];
 
@@ -104,6 +85,10 @@ function DashboardLayout({ children }) {
   const isActive = (path) => {
     return location.pathname === path;
   };
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <div
@@ -152,18 +137,33 @@ function DashboardLayout({ children }) {
             </div>
           </Link>
 
+          {/* MOBILE MENU BUTTON */}
+
+          <button
+            type="button"
+            className={`md:hidden mr-auto ml-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border text-sm font-semibold ${
+              darkMode
+                ? "border-slate-700 bg-slate-900 text-slate-100"
+                : "border-slate-200 bg-slate-50 text-slate-700"
+            }`}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            {mobileMenuOpen ? "Close" : "Menu"}
+          </button>
+
           {/* RIGHT SIDE */}
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
 
             {/* THEME */}
 
             <button
               type="button"
-              onClick={() =>
-                setDarkMode((value) => !value)
-              }
-              className={`w-10 h-10 rounded-xl border flex items-center justify-center transition ${
+              onClick={toggleTheme}
+              className={`min-w-[76px] h-10 px-3 rounded-xl border flex items-center justify-center text-xs font-semibold transition ${
                 darkMode
                   ? "bg-slate-900 border-slate-700 hover:border-emerald-500"
                   : "bg-slate-100 border-slate-200 hover:border-emerald-500"
@@ -174,23 +174,8 @@ function DashboardLayout({ children }) {
                   : "Switch to Dark Mode"
               }
             >
-              {darkMode ? "☀️" : "🌙"}
+              {darkMode ? "Light" : "Dark"}
             </button>
-
-            {/* NOTIFICATION */}
-
-            <button
-              type="button"
-              className={`hidden sm:flex w-10 h-10 rounded-xl border items-center justify-center transition ${
-                darkMode
-                  ? "bg-slate-900 border-slate-700 hover:border-emerald-500"
-                  : "bg-slate-100 border-slate-200 hover:border-emerald-500"
-              }`}
-              title="Notifications"
-            >
-              🔔
-            </button>
-
             {/* USER */}
 
             <div className="flex items-center gap-3">
@@ -222,6 +207,74 @@ function DashboardLayout({ children }) {
           </div>
         </div>
       </header>
+
+      {/* MOBILE NAVIGATION */}
+      {mobileMenuOpen && (
+        <div className="md:hidden">
+          <button
+            type="button"
+            aria-label="Close navigation menu overlay"
+            className="fixed inset-0 top-16 z-40 bg-slate-950/40"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className={`fixed left-0 right-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b p-4 shadow-xl ${
+              darkMode
+                ? "border-slate-800 bg-[#091525] text-white"
+                : "border-slate-200 bg-white text-slate-900"
+            }`}
+          >
+            <p className={`mb-2 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${darkMode ? "text-slate-500" : "text-slate-400"}`}>Main Menu</p>
+            <div className="grid grid-cols-2 gap-2">
+              {menuItems.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-xl px-3 py-3 text-sm font-medium transition ${
+                    isActive(item.path)
+                      ? "bg-emerald-500 text-slate-950"
+                      : darkMode
+                      ? "bg-slate-800/70 text-slate-200 hover:bg-slate-800"
+                      : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+            <div className={`my-4 border-t ${darkMode ? "border-slate-800" : "border-slate-200"}`} />
+            <p className={`mb-2 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${darkMode ? "text-slate-500" : "text-slate-400"}`}>Account</p>
+            <div className="grid grid-cols-2 gap-2">
+              {accountItems.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-xl px-3 py-3 text-sm font-medium transition ${
+                    isActive(item.path)
+                      ? "bg-emerald-500/15 text-emerald-600"
+                      : darkMode
+                      ? "bg-slate-800/70 text-slate-200 hover:bg-slate-800"
+                      : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-xl bg-red-500/10 px-3 py-3 text-left text-sm font-medium text-red-500"
+              >
+                Logout
+              </button>
+            </div>
+          </nav>
+        </div>
+      )}
 
       {/* =========================
           SIDEBAR

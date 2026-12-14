@@ -258,10 +258,6 @@ function Login() {
             className="inline-flex items-center gap-2"
           >
 
-            <div className="w-11 h-11 rounded-xl bg-emerald-500 flex items-center justify-center text-xl">
-              💰
-            </div>
-
             <span className="text-2xl font-bold text-white">
               Smart
               <span className="text-emerald-400">
@@ -355,9 +351,7 @@ function Login() {
                   disabled={loading}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition disabled:opacity-50"
                 >
-                  {showPassword
-                    ? "🙈"
-                    : "👁️"}
+                  {showPassword ? "Hide" : "Show"}
                 </button>
 
               </div>

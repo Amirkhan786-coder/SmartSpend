@@ -1,15 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { useIncome } from "../context/IncomeContext";
 
-const incomeIcons = {
-  Salary: "💼",
-  Freelance: "💻",
-  Business: "🏢",
-  Investment: "📈",
-  Gift: "🎁",
-  Other: "💵",
-};
+const incomeIcons = {};
 
 const incomeCategories = [
   "Salary",
@@ -58,7 +50,7 @@ function Income() {
       amount,
       category: form.category,
       date: form.date,
-      icon: incomeIcons[form.category] || "💵",
+      icon: "",
     });
 
     setForm({
@@ -92,122 +84,12 @@ function Income() {
     <div className="min-h-screen bg-slate-950 text-white">
 
       {/* NAVBAR */}
-      <header className="h-16 border-b border-slate-800">
-        <div className="h-full px-6 flex items-center justify-between">
-
-          <Link
-            to="/dashboard"
-            className="flex items-center gap-2"
-          >
-            <div className="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center">
-              💰
-            </div>
-
-            <span className="text-xl font-bold">
-              Smart
-              <span className="text-emerald-400">
-                Spend
-              </span>
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-4">
-
-            <span className="text-xl">
-              🔔
-            </span>
-
-            <div className="w-9 h-9 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center font-bold">
-              A
-            </div>
-
-          </div>
-
-        </div>
-      </header>
+      
 
       <div className="flex">
 
         {/* SIDEBAR */}
-        <aside className="hidden md:block w-64 min-h-[calc(100vh-4rem)] border-r border-slate-800">
-
-          <div className="p-4">
-
-            <p className="px-3 mb-3 text-xs uppercase tracking-wider text-slate-500 font-semibold">
-              Main Menu
-            </p>
-
-            <Link
-              to="/dashboard"
-              className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white"
-            >
-              🏠
-              <span>Dashboard</span>
-            </Link>
-
-            <Link
-              to="/income"
-              className="flex items-center gap-3 px-3 py-3 mt-1 rounded-xl bg-emerald-500/10 text-emerald-400"
-            >
-              💵
-              <span className="font-medium">
-                Income
-              </span>
-            </Link>
-
-            <Link
-              to="/expenses"
-              className="flex items-center gap-3 px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white"
-            >
-              💳
-              <span>Expenses</span>
-            </Link>
-
-            <Link
-              to="/analytics"
-              className="flex items-center gap-3 px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white"
-            >
-              📊
-              <span>Analytics</span>
-            </Link>
-
-            <Link
-              to="/budgets"
-              className="flex items-center gap-3 px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white"
-            >
-              💰
-              <span>Budgets</span>
-            </Link>
-
-            <Link
-              to="/ai-insights"
-              className="flex items-center gap-3 px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white"
-            >
-              🤖
-              <span>AI Insights</span>
-            </Link>
-
-            <div className="border-t border-slate-800 my-6"></div>
-
-            <Link
-              to="/settings"
-              className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white"
-            >
-              ⚙️
-              <span>Settings</span>
-            </Link>
-
-            <Link
-              to="/"
-              className="flex items-center gap-3 px-3 py-3 mt-1 rounded-xl text-red-400 hover:bg-red-500/10"
-            >
-              🚪
-              <span>Logout</span>
-            </Link>
-
-          </div>
-
-        </aside>
+        
 
         {/* MAIN */}
         <main className="flex-1 p-6 md:p-8">
@@ -308,7 +190,7 @@ function Income() {
               <div className="p-12 text-center">
 
                 <div className="text-5xl mb-4">
-                  💵
+                  
                 </div>
 
                 <h3 className="text-lg font-semibold">
@@ -341,13 +223,7 @@ function Income() {
 
                     <div className="flex items-center gap-4">
 
-                      <div className="w-12 h-12 rounded-xl bg-slate-950 flex items-center justify-center text-xl">
-                        {item.icon ||
-                          incomeIcons[item.category] ||
-                          "💵"}
-                      </div>
-
-                      <div>
+                      <div className="min-w-0">
 
                         <h3 className="font-medium">
                           {item.source}
@@ -376,15 +252,11 @@ function Income() {
                       </span>
 
                       <button
-                        onClick={() =>
-                          deleteIncome(
-                            item._id || item.id
-                          )
-                        }
-                        className="w-9 h-9 rounded-lg text-red-400 hover:bg-red-500/10 transition"
+                        onClick={() => deleteIncome(item._id || item.id)}
+                        className="px-3 py-2 rounded-lg text-sm text-red-500 hover:bg-red-500/10 transition"
                         title="Delete income"
                       >
-                        🗑️
+                        Delete
                       </button>
 
                     </div>
@@ -428,7 +300,7 @@ function Income() {
                 onClick={() => setShowModal(false)}
                 className="w-9 h-9 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white"
               >
-                ✕
+                
               </button>
 
             </div>

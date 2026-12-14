@@ -4,13 +4,8 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [darkMode, setDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("smartSpendTheme");
-
-    if (savedTheme === "light") {
-      return false;
-    }
-
-    return true;
+    // Light mode is the default unless the user previously chose dark mode.
+    return localStorage.getItem("smartSpendTheme") === "dark";
   });
 
   useEffect(() => {

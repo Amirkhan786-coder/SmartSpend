@@ -284,7 +284,7 @@ function Analytics() {
             </p>
 
             <span className="text-xl">
-              📈
+              
             </span>
 
           </div>
@@ -322,7 +322,7 @@ function Analytics() {
             </p>
 
             <span className="text-xl">
-              💸
+              
             </span>
 
           </div>
@@ -360,7 +360,7 @@ function Analytics() {
             </p>
 
             <span className="text-xl">
-              💰
+              
             </span>
 
           </div>
@@ -404,7 +404,7 @@ function Analytics() {
             </p>
 
             <span className="text-xl">
-              🏦
+              
             </span>
 
           </div>
@@ -464,7 +464,7 @@ function Analytics() {
             </div>
 
             <span className="text-2xl">
-              📊
+              
             </span>
 
           </div>
@@ -564,8 +564,8 @@ function Analytics() {
               }`}
             >
               {balance >= 0
-                ? "✓ Income is higher than expenses"
-                : "⚠ Expenses are higher than income"}
+                ? " Income is higher than expenses"
+                : " Expenses are higher than income"}
             </p>
 
           </div>
@@ -603,7 +603,7 @@ function Analytics() {
             </div>
 
             <span className="text-2xl">
-              💰
+              
             </span>
 
           </div>
@@ -724,7 +724,7 @@ function Analytics() {
             </div>
 
             <span className="text-2xl">
-              🏷️
+              
             </span>
 
           </div>
@@ -734,7 +734,7 @@ function Analytics() {
             <div className="py-12 text-center">
 
               <div className="text-5xl mb-4">
-                📊
+                
               </div>
 
               <p className="text-slate-500 dark:text-slate-400">
@@ -835,7 +835,7 @@ function Analytics() {
           <div className="flex items-center gap-3 mb-6">
 
             <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-2xl">
-              🤖
+              
             </div>
 
             <div>
@@ -932,7 +932,7 @@ function Analytics() {
           </div>
 
           <span className="text-2xl">
-            📅
+            
           </span>
 
         </div>
@@ -942,7 +942,7 @@ function Analytics() {
           <div className="text-center py-10">
 
             <div className="text-5xl mb-3">
-              📅
+              
             </div>
 
             <p className="text-slate-500 dark:text-slate-400">
@@ -1046,7 +1046,7 @@ function Analytics() {
           <div className="py-10 text-center">
 
             <div className="text-5xl mb-4">
-              💰
+              
             </div>
 
             <p className="text-slate-500 dark:text-slate-400">
@@ -1086,10 +1086,6 @@ function Analytics() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
 
                   <div className="flex items-center gap-3">
-
-                    <div className="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-xl">
-                      {budget.icon || "💰"}
-                    </div>
 
                     <div>
 
@@ -1162,10 +1158,10 @@ function Analytics() {
                     }
                   >
                     {budget.remaining >= 0
-                      ? `✓ Remaining ${formatCurrency(
+                      ? ` Remaining ${formatCurrency(
                           budget.remaining
                         )}`
-                      : `⚠ Over ${formatCurrency(
+                      : ` Over ${formatCurrency(
                           Math.abs(
                             budget.remaining
                           )

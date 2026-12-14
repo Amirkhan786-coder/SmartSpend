@@ -1,134 +1,14 @@
-import { Link, useNavigate } from "react-router-dom";
-
 function Developer() {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem("userId");
-    localStorage.removeItem("user_id");
-    localStorage.removeItem("smartSpendUser");
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userEmail");
-
-    navigate("/login", {
-      replace: true,
-    });
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 text-white">
 
       {/* HEADER */}
-      <header className="h-16 border-b border-slate-800">
-        <div className="h-full px-6 flex items-center justify-between">
-
-          <Link
-            to="/dashboard"
-            className="text-xl font-bold"
-          >
-            Smart
-            <span className="text-emerald-400">
-              Spend
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-4">
-
-            {/* NOTIFICATION - KEPT */}
-            <button
-              type="button"
-              className="w-9 h-9 rounded-lg hover:bg-slate-900 transition text-lg"
-              title="Notifications"
-            >
-              🔔
-            </button>
-
-          </div>
-
-        </div>
-      </header>
+      
 
       <div className="flex">
 
         {/* SIDEBAR */}
-        <aside className="hidden md:block w-64 min-h-[calc(100vh-4rem)] border-r border-slate-800">
-
-          <div className="p-4">
-
-            <p className="px-3 mb-3 text-xs uppercase tracking-wider text-slate-500 font-semibold">
-              Main Menu
-            </p>
-
-            <Link
-              to="/dashboard"
-              className="flex items-center px-3 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Dashboard
-            </Link>
-
-            <Link
-              to="/expenses"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Expenses
-            </Link>
-
-            <Link
-              to="/budgets"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Budgets
-            </Link>
-
-            <Link
-              to="/analytics"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Analytics
-            </Link>
-
-            <Link
-              to="/ai-insights"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              AI Insights
-            </Link>
-
-            <div className="border-t border-slate-800 my-6" />
-
-            <p className="px-3 mb-3 text-xs uppercase tracking-wider text-slate-500 font-semibold">
-              Account
-            </p>
-
-            <Link
-              to="/settings"
-              className="flex items-center px-3 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition"
-            >
-              Settings
-            </Link>
-
-            <Link
-              to="/developer"
-              className="flex items-center px-3 py-3 mt-1 rounded-xl bg-emerald-500/10 text-emerald-400"
-            >
-              <span className="font-medium">
-                Developer
-              </span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full flex items-center px-3 py-3 mt-1 rounded-xl text-red-400 hover:bg-red-500/10 transition text-left cursor-pointer"
-            >
-              Logout
-            </button>
-
-          </div>
-
-        </aside>
+        
 
         {/* MAIN */}
         <main className="flex-1 p-6 md:p-8">
@@ -301,7 +181,7 @@ function Developer() {
                     "Income Management",
                     "Budget Management",
                     "Financial Analytics",
-                    "AI Insights",
+                    "Spending Insights",
                     "Multi-Account Data",
                   ].map((feature) => (
                     <span

@@ -13,16 +13,7 @@ import {
 
 const ExpenseContext = createContext();
 
-const categoryIcons = {
-  Food: "🍔",
-  Transport: "🚌",
-  Shopping: "🛒",
-  Bills: "💡",
-  Entertainment: "🎬",
-  Health: "💊",
-  Education: "📚",
-  Other: "📦",
-};
+const categoryIcons = {};
 
 export function ExpenseProvider({ children }) {
   const [expenses, setExpenses] = useState([]);
@@ -41,10 +32,7 @@ export function ExpenseProvider({ children }) {
           const expensesWithIcons = (data.expenses || []).map(
             (expense) => ({
               ...expense,
-              icon:
-                expense.icon ||
-                categoryIcons[expense.category] ||
-                "📦",
+              icon: "",
             })
           );
 
@@ -71,10 +59,7 @@ export function ExpenseProvider({ children }) {
         amount: Number(expense.amount),
         category: expense.category,
         date: expense.date,
-        icon:
-          expense.icon ||
-          categoryIcons[expense.category] ||
-          "📦",
+        icon: "",
       };
 
       const data = await addExpenseAPI(expenseData);
@@ -82,10 +67,7 @@ export function ExpenseProvider({ children }) {
       if (data.success && data.expense) {
         const newExpense = {
           ...data.expense,
-          icon:
-            data.expense.icon ||
-            categoryIcons[data.expense.category] ||
-            "📦",
+          icon: "",
         };
 
         setExpenses((currentExpenses) => [

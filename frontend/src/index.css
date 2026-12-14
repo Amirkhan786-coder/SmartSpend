@@ -312,3 +312,47 @@ html.light textarea,
 html.light select {
   color-scheme: light;
 }
+
+/* =========================================
+   RESPONSIVE SAFETY
+========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  body {
+    min-width: 320px;
+  }
+
+  main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  main > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main table {
+    min-width: 560px;
+  }
+
+  main :where(.overflow-x-auto) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main img,
+  main canvas,
+  main svg {
+    max-width: 100%;
+  }
+}

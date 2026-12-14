@@ -131,10 +131,6 @@ function Register() {
             to="/"
             className="inline-flex items-center gap-2"
           >
-            <div className="w-11 h-11 rounded-xl bg-emerald-500 flex items-center justify-center text-xl">
-              💰
-            </div>
-
             <span className="text-2xl font-bold">
               Smart
               <span className="text-emerald-400">
@@ -228,7 +224,7 @@ function Register() {
                   }
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                 >
-                  {showPassword ? "🙈" : "👁️"}
+                  {showPassword ? "Hide" : "Show"}
                 </button>
 
               </div>
@@ -268,8 +264,8 @@ function Register() {
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                 >
                   {showConfirmPassword
-                    ? "🙈"
-                    : "👁️"}
+                    ? ""
+                    : ""}
                 </button>
 
               </div>
@@ -279,14 +275,14 @@ function Register() {
             {/* Error */}
             {error && (
               <div className="mb-5 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
-                ⚠️ {error}
+                 {error}
               </div>
             )}
 
             {/* Success */}
             {success && (
               <div className="mb-5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
-                ✅ {success}
+                 {success}
               </div>
             )}
 

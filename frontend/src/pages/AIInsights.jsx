@@ -9,13 +9,13 @@ function AIInsights() {
   // =====================================================
 
   const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("smartSpendTheme") !== "light"
+    () => localStorage.getItem("smartSpendTheme") === "dark"
   );
 
   useEffect(() => {
     const syncTheme = () => {
       setDarkMode(
-        localStorage.getItem("smartSpendTheme") !== "light"
+        localStorage.getItem("smartSpendTheme") === "dark"
       );
     };
 
@@ -146,15 +146,15 @@ function AIInsights() {
   const getCategoryIcon = (category) => {
     const name = category.toLowerCase();
 
-    if (name.includes("food")) return "🍔";
-    if (name.includes("transport")) return "🚌";
-    if (name.includes("shopping")) return "🛒";
-    if (name.includes("bill")) return "💡";
-    if (name.includes("entertainment")) return "🎬";
-    if (name.includes("health")) return "💊";
-    if (name.includes("education")) return "📚";
+    if (name.includes("food")) return "";
+    if (name.includes("transport")) return "";
+    if (name.includes("shopping")) return "";
+    if (name.includes("bill")) return "";
+    if (name.includes("entertainment")) return "";
+    if (name.includes("health")) return "";
+    if (name.includes("education")) return "";
 
-    return "📦";
+    return "";
   };
 
   // =====================================================
@@ -243,17 +243,17 @@ function AIInsights() {
         <div className="mb-8">
 
           <p className="text-sm text-emerald-500 font-semibold tracking-wide">
-            SMART ANALYSIS
+            SPENDING OVERVIEW
           </p>
 
           <h1
             className={`text-3xl md:text-4xl font-bold mt-2 ${cardText}`}
           >
-            AI Insights
+            Spending Insights
           </h1>
 
           <p className={`mt-2 ${secondaryText}`}>
-            Intelligent analysis of your real spending data.
+            A clear view of your spending patterns and habits.
           </p>
 
         </div>
@@ -279,13 +279,13 @@ function AIInsights() {
                   : "bg-emerald-50"
               }`}
             >
-              🤖
+              
             </div>
 
             <h2
               className={`text-2xl font-bold ${cardText}`}
             >
-              SmartSpend AI
+              SmartSpend Insights
             </h2>
 
             <p
@@ -304,7 +304,7 @@ function AIInsights() {
           <>
 
             {/* =================================================
-                AI SUMMARY
+                SPENDING SUMMARY
             ================================================= */}
 
             <div
@@ -324,13 +324,13 @@ function AIInsights() {
                       : "bg-emerald-50"
                   }`}
                 >
-                  🤖
+                  
                 </div>
 
                 <div>
 
                   <p className="text-sm text-emerald-500 font-semibold mb-1">
-                    SMARTSPEND AI ANALYSIS
+                    YOUR SPENDING SUMMARY
                   </p>
 
                   <h2
@@ -464,7 +464,7 @@ function AIInsights() {
                   </div>
 
                   <span className="text-2xl">
-                    📊
+                    
                   </span>
 
                 </div>
@@ -555,7 +555,7 @@ function AIInsights() {
                     <h2
                       className={`text-xl font-bold ${cardText}`}
                     >
-                      Smart Recommendations
+                      Spending Recommendations
                     </h2>
 
                     <p
@@ -567,7 +567,7 @@ function AIInsights() {
                   </div>
 
                   <span className="text-2xl">
-                    💡
+                    
                   </span>
 
                 </div>
@@ -596,7 +596,7 @@ function AIInsights() {
                                 : "bg-emerald-50"
                             }`}
                           >
-                            💡
+                            
                           </div>
 
                           <div>
@@ -655,7 +655,7 @@ function AIInsights() {
                     <h2
                       className={`text-xl font-bold mt-1 ${cardText}`}
                     >
-                      {analysis.highestExpense.icon || "💳"}{" "}
+                      
                       {analysis.highestExpense.title || "Expense"}
                     </h2>
 
@@ -703,7 +703,7 @@ function AIInsights() {
               <div className="flex gap-4">
 
                 <div className="text-2xl">
-                  🎯
+                  
                 </div>
 
                 <div>

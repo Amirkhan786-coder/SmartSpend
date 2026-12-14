@@ -26,7 +26,7 @@ function Dashboard() {
 
   const [darkMode, setDarkMode] = useState(
     () =>
-      localStorage.getItem("smartSpendTheme") !== "light"
+      localStorage.getItem("smartSpendTheme") === "dark"
   );
 
   // =====================================================
@@ -54,7 +54,7 @@ function Dashboard() {
   useEffect(() => {
     const syncTheme = () => {
       setDarkMode(
-        localStorage.getItem("smartSpendTheme") !== "light"
+        localStorage.getItem("smartSpendTheme") === "dark"
       );
     };
 
